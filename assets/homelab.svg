@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-label="Homelab topology: internet, MikroTik router, WireGuard, three Ubuntu nodes plus a Synology NAS, a VPS exit, and self-hosted service groups">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#161b22"/>
+      <stop offset="1" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b222b"/>
+      <stop offset="1" stop-color="#141a21"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.08" cy="0.12" r="0.75">
+      <stop offset="0" stop-color="#F75C31" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#F75C31" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="1" cy="1" r="0.7">
+      <stop offset="0" stop-color="#ffa657" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#ffa657" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#F75C31"/>
+    </marker>
+    <marker id="arw2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#ffa657"/>
+    </marker>
+    <marker id="arw3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#8b949e"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="640" fill="#0d1117"/>
+  <rect x="0.5" y="0.5" width="1199" height="639" rx="16" fill="url(#bg)" stroke="#30363d"/>
+  <rect x="0.5" y="0.5" width="1199" height="639" rx="16" fill="url(#glow)"/>
+  <rect x="0.5" y="0.5" width="1199" height="639" rx="16" fill="url(#glow2)"/>
+
+  <text x="32" y="40" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="10.5" letter-spacing="2.6" fill="#8b949e">HOME LAB <tspan fill="#F75C31">//</tspan> NETWORK MAP</text>
+  <text x="32" y="72" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="700" fill="#e6edf3">Homelab topology</text>
+  <text x="1176" y="72" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="10.5" fill="#6e7681">3 nodes + NAS + VPS · WireGuard tunnel · GitLab CI</text>
+
+  <!-- internet -> router -> wireguard -->
+  <g fill="none" stroke="#F75C31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 122 257 H 166" marker-end="url(#arw)"/>
+    <path d="M 300 257 H 346" marker-end="url(#arw)"/>
+  </g>
+
+  <!-- internet <-> vps (public exit) -->
+  <path d="M 84 219 V 118 Q 84 110 92 110 H 552" fill="none" stroke="#ffa657" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arw2)"/>
+
+  <!-- wireguard -> lan bus: ubu1 / ubu2 / ubu3 / synology -->
+  <g fill="none" stroke="#F75C31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 490 257 H 556" marker-end="url(#arw)"/>
+    <path d="M 490 257 H 512 Q 520 257 520 249 V 201 Q 520 193 528 193 H 556" marker-end="url(#arw)"/>
+    <path d="M 490 257 H 512 Q 520 257 520 265 V 313 Q 520 321 528 321 H 556" marker-end="url(#arw)"/>
+    <path d="M 490 257 H 512 Q 520 257 520 265 V 480 Q 520 488 528 488 H 556" marker-end="url(#arw)"/>
+  </g>
+
+  <!-- nodes -> service bus -->
+  <g fill="none" stroke="#ffa657" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.65">
+    <path d="M 680 193 H 704"/>
+    <path d="M 680 257 H 704"/>
+    <path d="M 680 321 H 704"/>
+    <path d="M 706 131 V 401"/>
+    <path d="M 706 131 H 736" marker-end="url(#arw2)"/>
+    <path d="M 706 221 H 736" marker-end="url(#arw2)"/>
+    <path d="M 706 311 H 736" marker-end="url(#arw2)"/>
+    <path d="M 706 401 H 736" marker-end="url(#arw2)"/>
+  </g>
+
+  <!-- remote clients -> wireguard -->
+  <path d="M 300 546 H 372 Q 380 546 380 538 V 315" fill="none" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="5 4" stroke-linecap="round" marker-end="url(#arw3)"/>
+
+  <!-- internet -->
+  <g>
+    <circle cx="84" cy="257" r="38" fill="url(#card)" stroke="#30363d"/>
+    <g fill="none" stroke="#ffa657" stroke-width="1.5" opacity="0.9">
+      <circle cx="84" cy="250" r="13"/>
+      <ellipse cx="84" cy="250" rx="5.5" ry="13"/>
+      <path d="M 71 250 H 97"/>
+    </g>
+    <text x="84" y="322" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#c9d1d9">Internet</text>
+    <text x="84" y="338" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="10" fill="#6e7681">ISP</text>
+  </g>
+
+  <!-- router -->
+  <g>
+    <rect x="170" y="223" width="130" height="68" rx="10" fill="url(#card)" stroke="#30363d"/>
+    <text x="235" y="254" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">MikroTik</text>
+    <text x="235" y="272" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#8b949e">RB5009 · PPPoE</text>
+  </g>
+
+  <!-- wireguard -->
+  <g>
+    <rect x="350" y="203" width="140" height="108" rx="10" fill="url(#card)" stroke="#F75C31" stroke-opacity="0.45"/>
+    <text x="420" y="234" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">WireGuard</text>
+    <text x="420" y="253" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#8b949e">VPN hub</text>
+    <text x="420" y="268" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#6e7681">remote access</text>
+  </g>
+
+  <!-- vps -->
+  <g>
+    <rect x="560" y="76" width="140" height="80" rx="10" fill="url(#card)" stroke="#30363d"/>
+    <text x="630" y="104" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">VPS</text>
+    <text x="630" y="122" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#8b949e">nginx · Xray</text>
+    <text x="630" y="137" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#6e7681">public exit</text>
+  </g>
+
+  <!-- ubuntu nodes -->
+  <g>
+    <rect x="560" y="168" width="120" height="50" rx="9" fill="url(#card)" stroke="#30363d"/>
+    <text x="572" y="190" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="14" font-weight="600" fill="#e6edf3">ubu1</text>
+    <text x="572" y="206" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#8b949e">Ubuntu</text>
+
+    <rect x="560" y="232" width="120" height="50" rx="9" fill="url(#card)" stroke="#30363d"/>
+    <text x="572" y="254" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="14" font-weight="600" fill="#e6edf3">ubu2</text>
+    <text x="572" y="270" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#8b949e">Ubuntu</text>
+
+    <rect x="560" y="296" width="120" height="50" rx="9" fill="url(#card)" stroke="#30363d"/>
+    <text x="572" y="318" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="14" font-weight="600" fill="#e6edf3">ubu3</text>
+    <text x="572" y="334" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#8b949e">Ubuntu</text>
+  </g>
+
+  <!-- service groups -->
+  <g>
+    <rect x="740" y="92" width="436" height="78" rx="11" fill="url(#card)" stroke="#30363d"/>
+    <circle cx="750" cy="116" r="3" fill="#F75C31" opacity="0.9"/>
+    <text x="764" y="121" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">Docker Compose</text>
+    <text x="764" y="145" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="11" fill="#8b949e">nginx · compose projects · systemd units</text>
+
+    <rect x="740" y="182" width="436" height="78" rx="11" fill="url(#card)" stroke="#30363d"/>
+    <circle cx="750" cy="206" r="3" fill="#F75C31" opacity="0.9"/>
+    <text x="764" y="211" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">Logs</text>
+    <text x="764" y="235" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="11" fill="#8b949e">Elasticsearch · Logstash · Kibana</text>
+
+    <rect x="740" y="272" width="436" height="78" rx="11" fill="url(#card)" stroke="#30363d"/>
+    <circle cx="750" cy="296" r="3" fill="#F75C31" opacity="0.9"/>
+    <text x="764" y="301" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">Data</text>
+    <text x="764" y="325" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="11" fill="#8b949e">PostgreSQL · Redis · Oracle</text>
+
+    <rect x="740" y="362" width="436" height="78" rx="11" fill="url(#card)" stroke="#30363d"/>
+    <circle cx="750" cy="386" r="3" fill="#F75C31" opacity="0.9"/>
+    <text x="764" y="391" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">CI/CD</text>
+    <text x="764" y="415" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="11" fill="#8b949e">GitLab · gitlab-runner · Ansible</text>
+  </g>
+
+  <!-- synology: second node with monitoring and self-hosted services -->
+  <g>
+    <rect x="560" y="452" width="616" height="88" rx="11" fill="url(#card)" stroke="#30363d"/>
+    <circle cx="572" cy="476" r="3" fill="#F75C31" opacity="0.9"/>
+    <text x="588" y="481" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">Synology NAS · second node</text>
+    <text x="588" y="505" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="11" fill="#8b949e">Monitoring — Grafana · Prometheus</text>
+    <text x="588" y="527" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="11" fill="#8b949e">Self-hosted — GitLab · Portainer · Plex · Docmost · ntfy</text>
+  </g>
+
+  <!-- remote clients -->
+  <g>
+    <rect x="32" y="500" width="268" height="88" rx="11" fill="#11161d" stroke="#30363d" stroke-dasharray="6 5"/>
+    <text x="48" y="522" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="9" letter-spacing="1.6" fill="#8b949e">REMOTE CLIENTS</text>
+    <rect x="48" y="532" width="112" height="32" rx="8" fill="url(#card)" stroke="#30363d"/>
+    <text x="62" y="553" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="11" fill="#c9d1d9">laptop</text>
+    <rect x="172" y="532" width="112" height="32" rx="8" fill="url(#card)" stroke="#30363d"/>
+    <text x="186" y="553" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="11" fill="#c9d1d9">phone</text>
+  </g>
+
+  <!-- legend -->
+  <g>
+    <rect x="960" y="548" width="216" height="72" rx="11" fill="#11161d" stroke="#30363d"/>
+    <text x="976" y="569" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="9" letter-spacing="1.6" fill="#8b949e">LEGEND</text>
+    <circle cx="982" cy="588" r="3.5" fill="#F75C31"/>
+    <text x="996" y="592" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#c9d1d9">service</text>
+    <path d="M 968 610 H 992" fill="none" stroke="#F75C31" stroke-width="2" stroke-linecap="round"/>
+    <text x="1000" y="614" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#c9d1d9">network path</text>
+  </g>
+</svg>
