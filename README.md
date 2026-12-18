@@ -12,14 +12,14 @@
 
 ## 🧑‍💻 Обо мне
 
-- 🐧 **Из Windows в Linux.** Начинал системным администратором в Windows-контуре: Windows Server, Active Directory. Сейчас — Linux-инфраструктура, автоматизация, Cloud Native.
+- 🐧 **Из Windows в Linux.** Начинал системным администратором в Windows-контуре: Windows Server, Active Directory. Сейчас - Linux-инфраструктура, автоматизация, Cloud Native.
 - 🌐 **Сеть на MikroTik.** RB5009UG+S+ как основной роутер с PPPoE-аплинком, CCR1016 под firewall и централизованные бэкапы с экспортом конфигов в Git.
 - 🔒 **Доступ снаружи — только через WireGuard.** Открытых портов на сервисы нет; наружу смотрит только VPS с nginx и Xray.
 - 🏠 **Self-hosted по умолчанию.** ubu1 / ubu2 / ubu3 под Docker Compose и Ansible, Synology как вторая нода: Git-хостинг, Grafana + Prometheus, Portainer, Plex, Docmost, ntfy.
-- ☸️ **Kubernetes, Ansible и ELK — в рабочем контуре.** Работал с Yandex Cloud, VK Cloud, Selectel, Cloud.ru, MWS, Timeweb Cloud, AWS и Azure; логи, включая сетевое оборудование, стекаются в ELK.
+- ☸️ **Kubernetes, Ansible и ELK - в рабочем контуре.** Работал с Yandex Cloud, VK Cloud, Selectel, Cloud.ru, MWS, Timeweb Cloud, AWS и Azure; логи, включая сетевое оборудование, стекаются в ELK.
 - 🧠 **ML в проде.** Развёртывание и обслуживание инференса LLM: Kubeflow и MLflow для пайплайнов, Qdrant и Milvus для векторного поиска.
 - 🧩 **И пишу код.** Python/Django, Node 22, React 19, C#/.NET, PHP/Bitrix — от парсеров и внутренних модулей до корпоративного сайта.
-- 📷 **Кроме инфраструктуры** — фотография, дизайн и UX/UI на rastamdva.com: отсюда внимание к аккуратным интерфейсам, в том числе в админках.
+- 📷 **Кроме инфраструктуры** - фотография, дизайн и UX/UI на rastamdva.com: отсюда внимание к аккуратным интерфейсам, в том числе в админках.
 
 💬 Обсужу MikroTik и WireGuard, переезд с Windows на Linux, self-hosted-стек и MLOps-инфраструктуру.
 
